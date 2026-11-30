@@ -105,9 +105,9 @@ dod.buoy <- function(program, ID = NULL, destdir = ".", age = 1, debug = 0) {
         url <- paste0(server, "/c", ID, "_csv.zip")
         zipfile <- paste0("c", ID, "_csv.zip")
         dodDebug(debug, url)
-        dod.download(url = url, file = zipfile, age = age, debug = incrementDebug(debug))
-        unzip(zipfile)
-        unlink(zipfile)
+        dod.download(url = url, file = zipfile, age = age, debug = incrementDebug(debug),destdir = destdir)
+        unzip(file.path(destdir,zipfile),exdir = destdir)
+        unlink(file.path(destdir,zipfile))
         # NOTE: we should delete the zipfile too; see ?unlink
         rval <- paste0("C", ID, ".CSV")
         dodDebug(debug, "END dod.buoy()\n")
