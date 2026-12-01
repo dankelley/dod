@@ -109,7 +109,7 @@ dod.buoy <- function(program, ID = NULL, destdir = ".", age = 1, debug = 0) {
         unzip(file.path(destdir,zipfile),exdir = destdir)
         unlink(file.path(destdir,zipfile))
         # NOTE: we should delete the zipfile too; see ?unlink
-        rval <- paste0("C", ID, ".CSV")
+        rval <- paste0("c", ID, ".csv")
         dodDebug(debug, "END dod.buoy()\n")
         return(rval)
     } else if (program == "smartatlantic") {
